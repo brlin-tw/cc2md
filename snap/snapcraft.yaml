@@ -32,6 +32,7 @@ apps:
     plugs:
       - home
       - dot-claude
+      - removable-media
 
 parts:
   cc2md:
