@@ -1,0 +1,55 @@
+name: cc2md
+title: cc2md
+base: core24
+version: '0.1.0'
+license: MIT
+summary: Convert Claude Code session logs to shareable markdown
+description: |
+  cc2md is a CLI that converts Claude Code session logs
+  (~/.claude/projects/*.jsonl) into terminal-rendered or exported
+  markdown. With no arguments in a TTY it launches an interactive
+  fuzzy session picker; otherwise it accepts a file argument,
+  --last N, or piped output.
+source-code: https://github.com/magarcia/cc2md
+issues: https://github.com/magarcia/cc2md/issues
+website: https://github.com/magarcia/cc2md
+
+grade: stable
+confinement: strict
+
+platforms:
+  amd64:
+  arm64:
+
+apps:
+  cc2md:
+    command: bin/cc2md
+    plugs:
+      - home
+      - dot-claude
+
+parts:
+  cc2md:
+    plugin: go
+    source: .
+    build-snaps:
+      - go/latest/stable
+    build-packages:
+      - git
+    stage-packages:
+      - less
+    override-build: |
+      VERSION="${CRAFT_PROJECT_VERSION}"
+      COMMIT="$(git -C "${CRAFT_PART_SRC}" rev-parse --short HEAD 2>/dev/null || echo unknown)"
+      DATE="$(date -u +%Y-%m-%d)"
+      go build \
+        -ldflags "-s -w -X main.version=${VERSION} -X main.commit=${COMMIT} -X main.date=${DATE}" \
+        -o "${CRAFT_PART_INSTALL}/bin/cc2md" \
+        .
+
+plugs:
+  dot-claude:
+    interface: personal-files
+    read:
+      - $HOME/.claude/projects
+      - $HOME/.claude/session-names

@@ -3,6 +3,13 @@
 /cc2md
 /dist/
 
+# Snap build artifacts
+*.snap
+/parts/
+/prime/
+/stage/
+/snap/.snapcraft/
+
 # Project planning docs
 .project/
 
