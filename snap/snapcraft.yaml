@@ -24,6 +24,11 @@ platforms:
 apps:
   cc2md:
     command: bin/cc2md
+    environment:
+      # Snapd defaults $HOME to $SNAP_USER_DATA (~/snap/cc2md/<rev>/);
+      # cc2md resolves ~/.claude via os.UserHomeDir(), so point it at
+      # the real user home that snapd exposes for confined apps.
+      HOME: $SNAP_REAL_HOME
     plugs:
       - home
       - dot-claude
