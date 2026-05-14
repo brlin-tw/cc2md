@@ -17,10 +17,6 @@ website: https://github.com/magarcia/cc2md
 grade: stable
 confinement: strict
 
-platforms:
-  amd64:
-  arm64:
-
 apps:
   cc2md:
     command: bin/cc2md
